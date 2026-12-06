@@ -1,0 +1,6 @@
+LIBRARY AWEMAN32
+EXPORTS
+    AWEManager=fwd_AWEManager@16 @2
+    AWEGetObject32=fwd_AWEGetObject32 @3
+    AWESetObject16=fwd_AWESetObject16 @4
+    AWEGetObject16=fwd_AWEGetObject16 @5

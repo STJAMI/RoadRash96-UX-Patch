@@ -1,0 +1,33 @@
+# Built release artifacts (upload dist/*.exe and SHA256SUMS.txt to GitHub Releases)
+dist/
+build_tmp/
+vendor/
+
+# Generated binaries, soundfonts, archives, and logs
+*.exe
+*.dll
+*.sf2
+*.zip
+*.log
+*.o
+*.obj
+assets/app_icon.ico
+
+# Never accidentally commit original EA game assets
+AUDIO/
+DATA/
+IMAGES/
+SAVES/
+TEXT/
+VIDEO/
+*.RRS
+*.RRI
+*.RRA
+*.BOB
+*.AVI
+*.MID
+*.SBK
+*.RSC
+*.CRS
+*.CAR
+*.BAK
