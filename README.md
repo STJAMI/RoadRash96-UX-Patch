@@ -6,6 +6,8 @@ Keeps the original `ROADRASH.EXE`, artwork, menus, audio, and gameplay 100% auth
 
 > **Legal Notice:** This project contains **zero copyrighted Electronic Arts game files**. You must own and supply your own original Road Rash (1996 PC) installation.
 
+![Road Rash (1996) UX Enhancement Installer](docs/installer-preview.png)
+
 ---
 
 ## Features
@@ -40,7 +42,7 @@ Keeps the original `ROADRASH.EXE`, artwork, menus, audio, and gameplay 100% auth
 
 ## Installation (For Players)
 
-1. Download **`RoadRash96-UX-Setup-v1.0.0.exe`** from the **[Releases](../../releases)** page.
+1. Download **`RoadRash96-UX-Setup-v1.0.0.exe`** from the **[Latest Release](https://github.com/STJAMI/RoadRash96-UX-Patch/releases/latest)** page.
 2. Run `RoadRash96-UX-Setup-v1.0.0.exe`.
 3. Confirm the auto-detected Road Rash folder (or click **Browse** to select the folder containing your `ROADRASH.EXE`).
 4. Choose your preferred options and click **Install UX Suite**.
