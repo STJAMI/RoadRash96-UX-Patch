@@ -15,7 +15,7 @@ Write-Host "=== Road Rash (1996) UX Suite Builder v$Version ===" -ForegroundColo
 
 # 1. Locate 32-bit GCC and .NET Framework csc.exe
 $gcc = $null
-foreach ($cand in @('C:\TDM-GCC-64\bin\gcc.exe', 'C:\msys64\mingw32\bin\gcc.exe', (Get-Command gcc -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source))) {
+foreach ($cand in @($env:GCC_PATH, 'C:\TDM-GCC-64\bin\gcc.exe', 'C:\msys64\mingw32\bin\gcc.exe', (Get-Command gcc -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source))) {
     if ($cand -and (Test-Path $cand)) { $gcc = $cand; break }
 }
 if (-not $gcc) { throw "32-bit GCC (TDM-GCC or MinGW-w64) not found! Please install TDM-GCC or MSYS2 mingw32." }
@@ -42,7 +42,7 @@ function Ensure-Download([string]$url, [string]$outFile, [string]$label) {
         return
     }
     Write-Host "[fetch]  $label -> $url"
-    & curl.exe -fSL -o $outFile $url
+    & curl.exe -fsSL -o $outFile $url
     if ($LASTEXITCODE -ne 0) { throw "Failed to download $label from $url" }
 }
 

@@ -15,6 +15,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up 32-bit MinGW-w64 GCC (for AWEMAN32.DLL)
+        id: msys2
         uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW32
@@ -24,7 +25,10 @@ jobs:
       - name: Build RoadRash96-UX-Setup installer
         shell: powershell
         run: |
-          $env:PATH = "C:\msys64\mingw32\bin;$env:PATH"
+          $msysRoot = "${{ steps.msys2.outputs.msys2-location }}"
+          $mingw32Bin = Join-Path $msysRoot 'mingw32\bin'
+          $env:PATH = "$mingw32Bin;$env:PATH"
+          $env:GCC_PATH = Join-Path $mingw32Bin 'gcc.exe'
           .\build.ps1
 
       - name: Verify build outputs
