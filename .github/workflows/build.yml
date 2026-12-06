@@ -1,0 +1,43 @@
+name: Build UX Suite Installer
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up 32-bit MinGW-w64 GCC (for AWEMAN32.DLL)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW32
+          update: false
+          install: mingw-w64-i686-gcc
+
+      - name: Build RoadRash96-UX-Setup installer
+        shell: powershell
+        run: |
+          $env:PATH = "C:\msys64\mingw32\bin;$env:PATH"
+          .\build.ps1
+
+      - name: Verify build outputs
+        shell: powershell
+        run: |
+          Get-Item dist\RoadRash96-UX-Setup-v1.0.0.exe, dist\SHA256SUMS.txt | Format-Table Name, Length -AutoSize
+          Get-Content dist\SHA256SUMS.txt
+
+      - name: Upload verifiable installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoadRash96-UX-Setup-v1.0.0
+          path: |
+            dist/RoadRash96-UX-Setup-v1.0.0.exe
+            dist/SHA256SUMS.txt
+          retention-days: 30
