@@ -12,7 +12,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up 32-bit MinGW-w64 GCC (for AWEMAN32.DLL)
         id: msys2
@@ -21,6 +21,7 @@ jobs:
           msystem: MINGW32
           update: false
           install: mingw-w64-i686-gcc
+          suppress-deprecation-warnings: msystem-mingw32
 
       - name: Build RoadRash96-UX-Setup installer
         shell: powershell
@@ -38,7 +39,7 @@ jobs:
           Get-Content dist\SHA256SUMS.txt
 
       - name: Upload verifiable installer artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: RoadRash96-UX-Setup-v1.0.0
           path: |
